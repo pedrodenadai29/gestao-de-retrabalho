@@ -1,32 +1,47 @@
-# Solicitação de Retrabalho
+# Gestão de Retrabalho
 
-## Objetivo
+Aplicação web para registrar, acompanhar e organizar solicitações de retrabalho, com fluxo de análise do PCP, implantação da Ordem de Retrabalho e retorno à produção.
 
-Projeto de aplicação web para centralizar o processo de solicitação de retrabalho e organizar a comunicação entre as áreas envolvidas, especialmente com o Planejamento e Controle da Produção (PCP).
+## Funcionalidades
 
-A finalidade é tornar o registro, o encaminhamento e o acompanhamento das tratativas mais claros e eficientes.
+- Registro de solicitações de retrabalho.
+- Consulta de solicitações com filtros por número, responsável, solicitante, data, setor, ordem e unidade.
+- Acompanhamento visual das etapas do fluxo: solicitação, análise do PCP, Ordem de Retrabalho e retorno à produção.
+- Registro da Ordem de Retrabalho e identificação do retorno à produção.
+- Implantação e atualização de informações operacionais.
+- Prévia das solicitações recentes em uma interface de pasta.
+- Assistente de voz para preenchimento de formulários e apoio à filtragem, conforme suporte do navegador.
+- Visualização geográfica decorativa e recursos locais de apoio.
+- Armazenamento local dos registros no navegador.
 
-## Escopo inicial
+## Tecnologias
 
-- Centralização dos registros de solicitação de retrabalho.
-- Organização do encaminhamento das solicitações ao PCP.
-- Acompanhamento da situação e da tratativa de cada solicitação.
-- Apoio à comunicação entre as áreas envolvidas no processo.
+- HTML5, CSS3 e JavaScript.
+- localStorage e sessionStorage.
+- Web Speech API para reconhecimento de voz, quando suportado.
+- Web Workers e recursos geográficos locais.
+- Ícones corporativos e recursos visuais locais.
 
-Esse escopo representa a intenção descrita para o produto; não confirma que o fluxo ou as integrações estejam implementados.
+## Executar no Windows
 
-## Tecnologias previstas
+1. Extraia o repositório.
+2. Execute `INICIAR-TESTE-LOCAL.bat`.
+3. Acesse o endereço local apresentado pelo inicializador.
 
-A descrição inicial indica uma aplicação web com HTML, CSS e JavaScript. Os arquivos de implementação ainda não estão versionados nesta branch.
+## Persistência e limites importantes
 
-## Estado do repositório
+A baseline utiliza `local-storage.js` como repositório local de validação. Os registros ficam no armazenamento do navegador e **não são sincronizados entre navegadores, usuários ou dispositivos**. O acesso local demonstrativo não representa autenticação ou autorização corporativa real.
 
-`main` contém atualmente apenas este `README.md`. Não há código-fonte, APIs, banco de dados, integração com PCP, testes ou configuração de publicação versionados. Assim, não existe procedimento de instalação ou execução verificável nesta versão.
+Não utilize esta baseline como serviço multiusuário ou como fonte oficial de registros de produção sem implementar backend, autenticação, autorização no servidor, persistência compartilhada, auditoria e backup.
 
-## Próximas definições para a implementação
+## Estrutura
 
-- Definir os dados necessários para abrir uma solicitação.
-- Especificar etapas, responsáveis, prazos e estados da tratativa.
-- Definir regras de encaminhamento e comunicação com o PCP.
-- Estabelecer histórico, auditoria e critérios de encerramento.
-- Implementar e validar o fluxo ponta a ponta antes de documentar a operação.
+- `index.html`: interface, modais e fluxos.
+- `script.js`: regras de negócio, formulários, filtros e workflow.
+- `local-storage.js`: persistência local e operações permitidas sobre solicitações.
+- `style.css`: identidade visual e responsividade.
+- `world-geo.js`, `globe-local.js`, `globe-worker.js`: recursos de visualização geográfica.
+- `local-units.js`: catálogo local de unidades.
+- `INICIAR-TESTE-LOCAL.bat`: inicialização de teste no Windows.
+
+Consulte [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) e [CHANGELOG.md](CHANGELOG.md).

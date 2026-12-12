@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Retrabalho</title>
+  <meta name="application-name" content="Gestão de Retrabalho">
+  <!-- Usar exclusivamente o favicon corporativo original aprovado; arquivo
+       favicon-f-corporativo.ico precisa existir nesta pasta. -->
+  <link rel="icon" type="image/x-icon" href="favicon-f-corporativo.ico?v=E012">
+  <!-- O tema e aplicado antes do CSS, evitando a troca clara/escura no primeiro frame. -->
+  <script>
+    (() => {
+      let selected = null;
+      try { selected = localStorage.getItem('facchini_theme'); } catch (_) {}
+      const theme = selected === 'light' || selected === 'dark'
+        ? selected : 'light';
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== TELA INICIAL ===== -->
+<div class="header">
+  <div class="industrial-flow-background heavy-transport-background" aria-hidden="true">
+    <div id="heavyTransportMap" class="heavy-transport-map"></div>
+    <span class="industrial-flow-vignette"></span>
+  </div>
+
+  <div class="device-status-bar" aria-label="Data, horário e tema">
+    <div class="device-time" id="deviceTime" aria-label="Data e horário atuais">--:--:-- • --/--/----</div>
+    <label class="theme-toggle-control" for="themeSwitch" title="Alternar modo claro e escuro">
+      <input id="themeSwitch" type="checkbox" aria-label="Alternar modo claro e escuro">
+      <span class="theme-toggle-track"><span class="theme-toggle-knob" aria-hidden="true"></span><span class="theme-toggle-names"><span>Claro</span><span>Escuro</span></span></span>
+    </label>
+  </div>
+
+  <div class="header-content">
+        <div class="action-buttons home-actions">
+      <div class="home-actions-grid">
+        <div class="home-create-action">
+          <button type="button" class="create-folder-card home-action-folder home-action-folder-create" onclick="openCreateFromFolder(this)" aria-label="Criar solicitação de retrabalho" title="Criar solicitação de retrabalho">
+            <span class="create-folder-stage" aria-hidden="true">
+              <span class="create-folder-back"></span>
+              <span class="create-folder-sheet create-folder-sheet-3"></span>
+              <span class="create-folder-sheet create-folder-sheet-2"></span>
+              <span class="create-folder-sheet create-folder-sheet-1"></span>
+              <span class="create-folder-front">
+                <span class="create-folder-plus"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span>
+                <span class="create-folder-copy"><small>REALIZAÇÃO DE REGISTROS</small><strong>CRIAR SOLICITAÇÃO de Retrabalho</strong></span>
+              </span>
+            </span>
+          </button>
+        </div>
+        <div class="home-folder-action">
+          <button type="button" class="create-folder-card home-action-folder home-action-folder-view" onclick="openListFromFolderIcon(this)" aria-label="Ver solicitações de retrabalho" title="Ver solicitações de retrabalho">
+            <span class="create-folder-stage" aria-hidden="true">
+              <span class="create-folder-back"></span>
+              <span class="create-folder-sheet create-folder-sheet-3"></span>
+              <span class="create-folder-sheet create-folder-sheet-2"></span>
+              <span class="create-folder-sheet create-folder-sheet-1"></span>
+              <span class="create-folder-front">
+                <span class="create-folder-plus"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <span class="create-folder-copy"><small>CONSULTAS E ACOMPANHAMENTO</small><strong>VER SOLICITAÇÕES de Retrabalho</strong></span>
+              </span>
+            </span>
+          </button>
+        </div>
+        <div class="home-implant-action">
+          <button type="button" class="create-folder-card home-action-folder home-action-folder-implant" onclick="requireLogin(openImplantarModal)" aria-label="Implantar Ordem de Retrabalho" title="Implantar Ordem de Retrabalho">
+            <span class="create-folder-stage" aria-hidden="true">
+              <span class="create-folder-back"></span>
+              <span class="create-folder-sheet create-folder-sheet-3"></span>
+              <span class="create-folder-sheet create-folder-sheet-2"></span>
+              <span class="create-folder-sheet create-folder-sheet-1"></span>
+              <span class="create-folder-front">
+                <span class="create-folder-plus"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+                <span class="create-folder-copy"><small>GESTÃO DO PCP NO SAP</small><strong>IMPLANTAR ORDENS de Retrabalho</strong></span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+  <footer class="home-brand-footer" aria-label="Identidade do sistema">
+    <span class="home-brand-text">FACCHINI S/A <span class="home-brand-separator">-</span> GESTÃO DE RETRABALHO</span>
+    <button type="button" class="system-info-footer-btn" id="systemInfoFooterBtn" aria-label="Sobre o sistema" aria-expanded="false" title="Sobre o sistema">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 10.75v5.5"/><circle cx="12" cy="7.55" r=".85" class="system-info-dot"/></svg>
+    </button>
+  </footer>
+</div>
+<div class="system-info-panel" id="systemInfoPanel" aria-hidden="true" role="dialog" aria-modal="false" aria-labelledby="systemInfoTitle">
+  <div class="system-info-panel-header">
+    <div class="system-info-panel-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 10.75v5.5"/><circle cx="12" cy="7.55" r=".85"/></svg>
+    </div>
+    <div class="system-info-panel-heading">
+      <strong id="systemInfoTitle">Fluxo de Retrabalho</strong>
+      <p>Visão rápida do caminho entre produção e PCP.</p>
+    </div>
+    <button type="button" class="system-info-panel-close" id="systemInfoCloseBtn" aria-label="Fechar informativo">&#x2715;</button>
+  </div>
+  <div class="system-info-panel-flow">
+    <span><b>1.</b><strong>Pedido</strong><em>Produção registra a solicitação de retrabalho.</em></span>
+    <span><b>2.</b><strong>Análise PCP</strong><em>PCP analisa os dados e prepara a ordem.</em></span>
+    <span><b>3.</b><strong>ordem de retrabalho</strong><em>PCP vincula a ordem de retrabalho criada no SAP.</em></span>
+    <span><b>4.</b><strong>Retorno Produção</strong><em>Produção consulta a ordem liberada e executa o retrabalho.</em></span>
+  </div>
+  <div class="system-info-panel-note">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <span><strong>Dúvidas sobre o processo?</strong> Fale com o <strong>PCP da unidade</strong>. Para <strong>sugestões de melhorias</strong>, <strong>dúvidas de funcionamento</strong> ou <strong>problemas no sistema</strong>, utilize também o contato do desenvolvedor informado abaixo.</span>
+  </div>
+  <section class="system-info-panel-developer" aria-label="Contato do desenvolvedor">
+    <div class="system-info-panel-developer-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+    </div>
+    <div class="system-info-panel-developer-body">
+      <span class="system-info-panel-developer-kicker">CONTATO DO DESENVOLVEDOR DO SISTEMA</span>
+      <strong>Pedro Cicilini de Nadai</strong>
+      <p>Responsável pelo desenvolvimento da Gestão de Retrabalho. Entre em contato para sugestões de melhorias, dúvidas sobre o funcionamento do sistema ou reporte de problemas.</p>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pcicilini%40facchini.com.br&amp;su=Gest%C3%A3o+de+Retrabalho+-+Contato+com+o+desenvolvedor&amp;body=Ol%C3%A1%2C+Pedro%21%0A%0ATipo+de+contato+%28sugest%C3%A3o+de+melhoria%2C+d%C3%BAvida+de+funcionamento+ou+problema%29%3A%0A%0ADescri%C3%A7%C3%A3o%3A%0A%0A" target="_blank" rel="noopener noreferrer" title="Abrir nova mensagem no Gmail para o desenvolvedor" aria-label="Abrir Gmail e redigir mensagem para Pedro Cicilini de Nadai">pcicilini@facchini.com.br</a>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MODAL LOGIN
+══════════════════════════════════════════════ -->
+<div id="loginModal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" style="max-width:420px;">
+
+        <div class="modal-header" style="padding-bottom:.5rem;">
+            <div class="modal-header-left">
+                <div class="modal-header-icon" style="background:linear-gradient(135deg,var(--primary),var(--primary-light));">
+                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <h2>Acesso Restrito<small>Identifique-se para continuar</small></h2>
+            </div>
+            <button class="close-btn" onclick="closeModal('loginModal')">&#x2715;</button>
+        </div>
+
+        <div class="form-body" style="padding:1rem 1.5rem 1.5rem;">
+
+            <div style="text-align:center; margin-bottom:1.25rem;">
+                <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+                            border-radius:50%;margin:0 auto .75rem;display:flex;align-items:center;justify-content:center;">
+                    <svg viewBox="0 0 24 24" style="width:32px;height:32px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                </div>
+                <div style="font-size:.82rem;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:.8px;">
+                    Gestão de Retrabalho
+                </div>
+            </div>
+
+            <div id="loginError" style="display:none; background:#FFEBEE; color:#B71C1C;
+                 border-left:4px solid #C62828; padding:10px 14px; border-radius:6px;
+                 font-size:.88rem; font-weight:500; margin-bottom:1rem;"></div>
+
+            <div class="form-group">
+                <label for="loginEmail">Usuário</label>
+                <input type="text" id="loginEmail" placeholder="Digite seu usuário"
+                       autocomplete="username"
+                       onkeydown="if(event.key==='Enter') loginSubmit()">
+            </div>
+
+            <!-- ↓ Senha simples — sem toggle, sem wrapper, CSS idêntico ao e-mail -->
+            <div class="form-group" style="margin-bottom:1.25rem;">
+                <label for="loginSenha">Senha</label>
+                <input type="password" id="loginSenha" placeholder="••••••••"
+                       autocomplete="current-password"
+                       onkeydown="if(event.key==='Enter') loginSubmit()">
+            </div>
+
+            <div id="loginLoading" style="display:none; text-align:center; padding:.5rem 0 1rem;">
+                <div class="spinner"></div>
+                <p>Verificando credenciais...</p>
+            </div>
+
+            <button class="btn btn-success" style="width:100%; height:52px;" id="btnLogin" onclick="loginSubmit()">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                Entrar
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL FORMULÁRIO ===== -->
+<div id="formModal" class="modal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-header-icon blue">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        </div>
+        <h2>Nova Solicitação<small>Preencha todos os campos obrigatórios</small></h2>
+      </div>
+      <div class="modal-header-actions">
+        <button type="button" class="form-voice-btn" id="formVoiceBtn" onclick="toggleFormVoice()" aria-label="Preencher solicitação por voz" aria-pressed="false" title="Ativar ou cancelar preenchimento por voz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg><span class="form-voice-btn-label">Preencher por voz</span></button>
+        <button class="close-btn" onclick="closeModal('formModal')">&#x2715;</button>
+      </div>
+    </div>
+    <div class="form-body">
+      <div id="alertContainer"></div>
+      <div id="formVoicePrompt" class="form-voice-prompt" aria-live="polite"></div>
+
+      <form id="retrabalhForm" onsubmit="return false;">
+        <div class="form-section">
+          <div class="section-title"><span class="section-num">1</span><h3>Unidade de Fabricação</h3></div>
+          <div class="form-group">
+            <label for="unidade">Unidade <span class="req">*</span></label>
+            <select id="unidade" required onchange="updateResponsibleEmail()">
+              <option value="">Selecione a unidade...</option>
+            </select>
+          </div>
+          <div id="unitAlert" class="unit-alert">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <div class="unit-alert-text">Responsável: <strong id="responsibleName"></strong> &nbsp;|&nbsp; SAP: <strong id="sapCode"></strong></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="section-title"><span class="section-num">2</span><h3>Informações do Solicitante</h3></div>
+          <div class="two-columns">
+            <div class="form-group"><label for="solicitante">Solicitante <span class="req">*</span></label><input type="text" id="solicitante" required placeholder="Nome completo"></div>
+            <div class="form-group"><label for="data">Data <span class="req">*</span></label><input type="date" id="data" required></div>
+          </div>
+          <div class="form-group"><label for="setorExecutante">Setor Executante <span class="req">*</span></label><input type="text" id="setorExecutante" required placeholder="Ex: Setor de Soldagem"></div>
+        </div>
+        <div class="form-section">
+          <div class="section-title"><span class="section-num">3</span><h3>Informações do Retrabalho</h3></div>
+          <div class="form-group"><label for="ordensProducao">Ordem(ns) de Produção <span class="req">*</span></label><input type="text" id="ordensProducao" required inputmode="numeric" pattern="[0-9,]*" autocomplete="off" placeholder="Ex: 1012987,1011416" maxlength="200"></div>
+          <div class="two-columns">
+            <div class="form-group"><label for="quantidadeRetrabalho">Quantidade a Retrabalhar <span class="req">*</span></label><input type="number" id="quantidadeRetrabalho" required placeholder="1" min="1"></div>
+            <div></div>
+          </div>
+          <div class="form-group"><label for="descricaoRetrabalho">Descrição do Retrabalho <span class="req">*</span></label><textarea id="descricaoRetrabalho" required placeholder="Descreva detalhadamente o retrabalho necessário..."></textarea></div>
+        </div>
+        <div class="form-section">
+          <div class="section-title"><span class="section-num">4</span><h3>Motivo do Retrabalho</h3></div>
+          <div class="radio-grid">
+            <label class="radio-card"><input type="radio" id="mr1" name="motivo" value="MR1 - Material recebido danificado" required><label for="mr1">MR1 — Material recebido danificado</label></label>
+            <label class="radio-card"><input type="radio" id="mr2" name="motivo" value="MR2 - Não conformidade de matéria-prima"><label for="mr2">MR2 — Não conformidade de matéria-prima</label></label>
+            <label class="radio-card"><input type="radio" id="mr3" name="motivo" value="MR3 - Revisão de projeto / Engenharia"><label for="mr3">MR3 — Revisão de projeto / Engenharia</label></label>
+            <label class="radio-card"><input type="radio" id="mr4" name="motivo" value="MR4 - Alteração de ordem de venda"><label for="mr4">MR4 — Alteração de ordem de venda</label></label>
+            <label class="radio-card"><input type="radio" id="mr5" name="motivo" value="MR5 - Remanejamento"><label for="mr5">MR5 — Remanejamento</label></label>
+            <label class="radio-card"><input type="radio" id="mr6" name="motivo" value="MR6 - Erro na solda / montagem"><label for="mr6">MR6 — Erro na solda / montagem</label></label>
+            <label class="radio-card"><input type="radio" id="mr7" name="motivo" value="MR7 - Material recebido não conforme"><label for="mr7">MR7 — Material recebido não conforme</label></label>
+            <label class="radio-card"><input type="radio" id="mr8" name="motivo" value="MR8 - Máquina operando com defeito"><label for="mr8">MR8 — Máquina operando com defeito</label></label>
+            <label class="radio-card" style="grid-column:span 2"><input type="radio" id="mr9" name="motivo" value="MR9 - Outros" onchange="toggleOutrosField()"><label for="mr9">MR9 — Outros (especificar)</label></label>
+          </div>
+          <div id="outrosField" class="form-group" style="display:none;margin-top:12px;"><label for="outrosMotivo">Especifique o motivo <span class="req">*</span></label><input type="text" id="outrosMotivo" placeholder="Descreva o motivo..."></div>
+        </div>
+        <!-- SEÇÃO 5 — Operações e Centros de Trabalho -->
+<div class="form-section">
+    <div class="section-title"><span class="section-num">5</span><h3>Operações e Centros de Trabalho</h3></div>
+    <div class="table-wrapper">
+        <table class="materials-table">
+            <thead>
+                <tr>
+                    <th>Operação a Realizar</th>
+                    <th>Centro de Trabalho</th>
+                    <th>Tempo Previsto</th>
+                    <th style="width:40px;"></th>
+                </tr>
+            </thead>
+            <tbody id="operacoesBody">
+                <tr>
+                    <td><input type="text" class="material-row-input operation-code-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Ex: 10"></td>
+                    <td><input type="text" class="material-row-input" placeholder="Ex: Corte"></td>
+                    <td><input type="text" class="material-row-input" placeholder="Ex: 2h 30min"></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <button type="button" onclick="addRowOperacoes()" class="btn-add-row">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Adicionar linha
+    </button>
+</div>
+
+<!-- SEÇÃO 6 — Materiais Adicionados e Retirados -->
+<div class="form-section">
+    <div class="section-title"><span class="section-num">6</span><h3>Materiais Adicionados e Retirados</h3></div>
+    <div class="table-wrapper">
+        <table class="materials-table">
+            <thead>
+                <tr>
+                    <th>Mat. Adicionado</th>
+                    <th>Qtd.</th>
+                    <th>Mat. Retirado</th>
+                    <th>Qtd.</th>
+                    <th>Condição</th>
+                    <th style="width:40px;"></th>
+                </tr>
+            </thead>
+            <tbody id="materialsBody">
+                <tr>
+                    <td><input type="text"   class="material-row-input" placeholder="Material"></td>
+                    <td><input type="number" class="material-row-input" placeholder="Qtd"></td>
+                    <td><input type="text"   class="material-row-input" placeholder="Material"></td>
+                    <td><input type="number" class="material-row-input" placeholder="Qtd"></td>
+                    <td>
+                        <div class="cond-wrap">
+                            <label class="cond-label"><input type="checkbox" class="material-condition"> Bom para uso</label>
+                            <label class="cond-label"><input type="checkbox" class="material-condition"> Sucatear</label>
+                        </div>
+                    </td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <button type="button" onclick="addRowMateriais()" class="btn-add-row">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Adicionar linha
+    </button>
+</div>
+      </form>
+    </div>
+    <div class="loading submission-loading" id="loadingIndicator" role="status" aria-live="polite" aria-atomic="true">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Enviando solicita&ccedil;&atilde;o...</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="closeModal('formModal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cancelar</button>
+      <button type="button" class="btn btn-primary" onclick="submitForm()"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Concluir Solicitação</button>
+    </div>
+  </div>
+  <div class="submission-safety-screen" id="submissionSafetyScreen" aria-hidden="true" role="status" aria-live="assertive" aria-atomic="true">
+    <div class="submission-safety-card">
+      <div class="submission-safety-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <div class="spinner submission-safety-spinner" aria-hidden="true"></div>
+      <h3>Enviando solicitação...</h3>
+      <p>Não feche, atualize ou saia desta página até a confirmação do envio ao PCP.</p>
+      <span>O sistema será liberado automaticamente assim que o processo terminar.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL VER SOLICITAÇÕES ===== -->
+<div id="listModal" class="modal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-header-icon teal">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h2>Solicitações<small>Passe o mouse para pré-visualizar ou clique para abrir detalhes</small></h2>
+      </div>
+      <button class="close-btn" onclick="closeModal('listModal')">&#x2715;</button>
+    </div>
+
+    <div class="filter-bar">
+    <div class="filter-bar-title filter-bar-title-actions">
+        <span class="filter-title-copy"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Filtrar solicitações</span>
+        <div class="filter-actions">
+          <button type="button" class="filter-voice-btn filter-toolbar-btn" id="filterVoiceBtn" onclick="toggleFilterVoice()" aria-label="Preencher filtros por voz" aria-pressed="false" title="Preencher filtros por voz"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg><span>Filtrar por voz</span></button>
+          <button type="button" class="btn-clear-filter filter-toolbar-btn" id="clearFiltersBtn" onclick="clearFilters(this)"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Limpar filtros</span></button>
+        </div>
+    </div>
+    <div class="filter-voice-prompt" id="filterVoicePrompt" aria-live="polite"></div>
+    <div class="filter-grid">
+        <div class="filter-group">
+            <label for="filterNumeroRetrabalho">Nº do Retrabalho</label>
+            <input type="text" id="filterNumeroRetrabalho" class="filter-input" inputmode="numeric" placeholder="Ex: 000123" oninput="applyFilters()">
+        </div>
+        <div class="filter-group">
+            <label for="filterResponsavel">Responsável</label>
+            <input type="text" id="filterResponsavel" class="filter-input" placeholder="Nome do responsável" oninput="applyFilters()">
+        </div>
+        <div class="filter-group">
+            <label for="filterSolicitante">Solicitante</label>
+            <input type="text" id="filterSolicitante" class="filter-input" placeholder="Ex: João Silva" oninput="applyFilters()">
+        </div>
+        <div class="filter-group">
+            <label for="filterData">Data</label>
+            <input type="date" id="filterData" class="filter-input" oninput="applyFilters()">
+        </div>
+        <div class="filter-group">
+            <label for="filterSetor">Setor Executante</label>
+            <input type="text" id="filterSetor" class="filter-input" placeholder="Ex: Soldagem" oninput="applyFilters()">
+        </div>
+        <div class="filter-group">
+            <label for="filterOrdem">Ordem de Produção</label>
+            <input type="text" id="filterOrdem" class="filter-input" placeholder="Ex: 123456" oninput="applyFilters()">
+        </div>
+        <div class="filter-group">
+            <label for="filterUnidade">Unidade / SAP</label>
+            <input type="text" id="filterUnidade" class="filter-input" placeholder="Ex: Rio Preto ou C003" oninput="applyFilters()">
+        </div>
+        <div class="filter-group">
+            <label for="filterStatus">Etapa do fluxo</label>
+            <select id="filterStatus" class="filter-input" onchange="applyFilters()">
+                <option value="">Todas as etapas</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+    <div class="results-summary" id="resultsSummary" aria-live="polite" aria-atomic="true">
+      Carregando...
+    </div>
+
+    <div class="list-body" id="listBody">
+      <div class="list-loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Buscando solicitações...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL DETALHE DA SOLICITAÇÃO ===== -->
+<div id="detailModal" class="modal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-header-icon blue">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <h2 id="detailTitle">Detalhes<small id="detailSubtitle"></small></h2>
+      </div>
+      <button class="close-btn" onclick="closeModal('detailModal')">&#x2715;</button>
+    </div>
+    <div class="detail-content" id="detailContent"></div>
+    <div class="modal-footer" style="justify-content: flex-end;">
+    <button type="button" class="btn btn-secondary" style="flex:0; min-width:130px;" onclick="printDetail()">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Imprimir
+    </button>
+    <button type="button" class="btn btn-secondary" style="flex:0; min-width:130px;" onclick="closeModal('detailModal')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL SUCESSO ===== -->
+<div id="successModal" class="modal" aria-hidden="true">
+  <div class="modal-content success-modal-content" role="dialog" aria-modal="true">
+    <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <h2>Solicitação registrada!</h2>
+    <p>Registro salvo neste navegador para validação dos fluxos de Produção e PCP.<br><strong>Sem envio de e-mails ou sincronização entre computadores.</strong></p>
+    <p id="successLocalStatus" role="status" aria-live="polite" style="display:none;"></p>
+    <div class="success-actions">
+      <button onclick="acompanharSolicitacaoCriada()" class="btn btn-success"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Acompanhar Solicitação</button>
+      <button onclick="novaSolicitacaoMesmosDados()" class="btn btn-secondary"><svg viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38"/></svg>Realizar Outra Solicitação</button>
+      <button onclick="fecharModalSucesso()" class="btn btn-close-action">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL IMPLANTAR ORDEM -->
+<div id="implantarModal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+
+        <div class="modal-header">
+    <div class="modal-header-left">
+        <div class="modal-header-icon" style="background:linear-gradient(135deg,var(--indigo-light),var(--indigo));">
+            <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h2>Implantar Ordem de Retrabalho<small>Vincule a Ordem de Retrabalho à solicitação correspondente</small></h2>
+    </div>
+    <div style="display:flex; align-items:center; gap:.75rem;">
+        <!-- Badge usuário logado -->
+        <div id="implantarUserBadge" style="display:none; align-items:center; gap:6px;
+             background:var(--surface2); border:1.5px solid var(--border);
+             border-radius:50px; padding:4px 12px 4px 8px;">
+            <div style="width:22px;height:22px;background:var(--indigo-light);border-radius:50%;
+                        display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+            </div>
+            <span id="implantarUserName" style="font-size:.78rem;font-weight:600;color:var(--text-body);"></span>
+            <button onclick="logoutUser()" title="Sair da sessão"
+                    style="background:none;border:none;cursor:pointer;color:var(--text-light);
+                           font-size:.8rem;padding:0;margin-left:2px;line-height:1;"
+                    onmouseover="this.style.color='var(--danger)'"
+                    onmouseout="this.style.color='var(--text-light)'">✕</button>
+        </div>
+        <button class="close-btn" onclick="closeModal('implantarModal')">&#x2715;</button>
+    </div>
+</div>
+
+        <!-- Filtros -->
+        <div class="filter-bar">
+            <div class="filter-grid implantar-filter-grid">
+                <div class="filter-group">
+                    <label for="implantarFilterNumero">Nº do Retrabalho</label>
+                    <input type="text" id="implantarFilterNumero" class="filter-input" inputmode="numeric" placeholder="Ex: 000123" oninput="filterImplantarList()">
+                </div>
+                <div class="filter-group">
+                    <label for="implantarFilterOP">Ordem de Produção</label>
+                    <input type="text" id="implantarFilterOP" class="filter-input" placeholder="Ex: 123456" oninput="filterImplantarList()">
+                </div>
+                <div class="filter-group">
+                    <label for="implantarFilterUnidade">Unidade / SAP</label>
+                    <input type="text" id="implantarFilterUnidade" class="filter-input" placeholder="Ex: Rio Preto ou C003" oninput="filterImplantarList()">
+                </div>
+                <div class="filter-group implantar-status-filter">
+                    <label for="implantarFilterStatus">Situação</label>
+                    <select id="implantarFilterStatus" class="filter-input" onchange="filterImplantarList()">
+                        <option value="pending" selected>Ordens Pendentes</option>
+                        <option value="released">Ordens Liberadas</option>
+                        <option value="all">Todas</option>
+                    </select>
+                </div>
+                <button class="btn-clear-filter" onclick="clearImplantarFilters(this)">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    Limpar
+                </button>
+            </div>
+        </div>
+
+        <div class="implantar-success-notice" id="implantarSuccessNotice" role="status" aria-live="polite" aria-atomic="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>
+            <div><strong>Implantação concluída</strong><span id="implantarSuccessText"></span></div>
+        </div>
+
+        <!-- Lista -->
+        <div class="list-body" id="implantarListBody">
+            <div class="list-loading">
+                <div class="spinner" aria-hidden="true"></div>
+                <p>Carregando retrabalhos...</p>
+            </div>
+        </div>
+
+        <!-- Formulário de vinculação (aparece ao selecionar um card) -->
+<div id="implantarForm" style="display:none; padding:1rem 1.5rem; background:var(--surface2); border-top:2px solid var(--border);">
+    <div style="font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--indigo); margin-bottom:.75rem;">
+        📋 Vincular Ordem de Retrabalho a solicitação selecionada
+    </div>
+    <div id="implantarSelectedInfo" style="background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:.75rem; margin-bottom:.75rem; font-size:.88rem; color:var(--text-body);"></div>
+    <div class="two-columns" style="margin-bottom:.75rem;">
+        <div class="form-group" style="margin-bottom:0;">
+            <label for="ordemRetrabalhoInput">Ordem de Retrabalho <span class="req">*</span></label>
+            <input type="text" id="ordemRetrabalhoInput" placeholder="Ex: 987654" maxlength="50">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+            <label for="implantadoPorInput">Implantado por</label>
+            <input type="text" id="implantadoPorInput" placeholder="Nome de quem criou no SAP">
+        </div>
+    </div>
+
+    <!-- ← Mensagem de erro inline (substitui o alert nativo) -->
+    <div id="implantarFormError" style="display:none; background:#FFEBEE; color:#B71C1C;
+         border-left:4px solid #C62828; padding:10px 14px; border-radius:6px;
+         font-size:.88rem; font-weight:500; margin-bottom:.75rem;"></div>
+
+    <button class="btn btn-primary" id="btnConfirmarImplantacao" style="width:100%; height:48px;" onclick="confirmarImplantacao()">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Confirmar Implantação
+    </button>
+    <button type="button" id="btnExcluirPendenciaPCP" class="btn btn-pcp-delete-pending" onclick="excluirPendenciaPCP()" style="display:none;" aria-label="Excluir pendência de retrabalho selecionada">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>
+        Excluir pendência aberta por engano
+    </button>
+</div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('implantarModal')">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL DE CONFIRMAÇÃO ADMINISTRATIVA ===== -->
+<div id="managementConfirmModal" class="modal management-confirm-modal" aria-hidden="true">
+  <div class="modal-content management-confirm-content" role="dialog" aria-modal="true" aria-labelledby="managementConfirmTitle" aria-describedby="managementConfirmMessage">
+    <div class="management-confirm-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.8 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.8a2 2 0 0 0-3.4 0Z"/></svg>
+    </div>
+    <h2 id="managementConfirmTitle">Confirmar ação</h2>
+    <p id="managementConfirmMessage"></p>
+    <div class="management-confirm-actions">
+      <button type="button" class="btn btn-secondary management-confirm-cancel" onclick="resolveManagementConfirmation(false)">Cancelar</button>
+      <button type="button" class="btn management-confirm-submit" id="managementConfirmSubmit" onclick="resolveManagementConfirmation(true)">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dados basicos e mecanismo de persistencia exclusivamente locais -->
+<script src="local-units.js"></script>
+<script src="world-geo.js"></script>
+<script src="local-storage.js"></script>
+<script src="globe-local.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
