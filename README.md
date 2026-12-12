@@ -1,39 +1,38 @@
 # Gestão de Retrabalho
 
-**Classificação:** aplicação interna de apoio operacional · **Visibilidade:** pública · **Branch principal:** `main`
+**Visibilidade:** pública · **Branch principal:** `main` · **Dados de demonstração:** sintéticos
 
 ## Visão geral
 
-Aplicação web para registrar, acompanhar e organizar solicitações de retrabalho, com fluxo de análise do PCP, implantação da Ordem de Retrabalho e retorno à produção.
+Aplicação web de portfólio para registrar, acompanhar e organizar solicitações de retrabalho, com fluxo de análise, implantação da ordem e retorno à produção.
 
 ## Funcionalidades
 
-- Registro e consulta de solicitações com filtros por número, responsável, solicitante, data, setor, ordem e unidade.
-- Acompanhamento das etapas: solicitação, análise do PCP, Ordem de Retrabalho e retorno à produção.
-- Registro da Ordem de Retrabalho e identificação do retorno à produção.
-- Prévia de solicitações recentes em interface de pasta.
+- Registro, consulta, filtros e acompanhamento de solicitações.
+- Fluxo de análise, implantação da ordem e retorno à produção.
 - Assistente de voz para preenchimento e filtragem, conforme suporte do navegador.
-- Recursos locais de visualização geográfica.
+- Visualização geográfica e catálogo de unidades de demonstração.
+- Persistência local no navegador para avaliação individual.
 
 ## Tecnologias e arquitetura
 
-HTML5, CSS3 e JavaScript; localStorage/sessionStorage; Web Speech API; Web Workers e recursos geográficos locais. A persistência é local ao navegador e não sincroniza entre usuários ou dispositivos.
+HTML5, CSS3 e JavaScript; localStorage/sessionStorage; Web Speech API; Web Workers e recursos geográficos locais. Não há backend ou sincronização multiusuário nesta versão pública.
 
-## Requisitos e execução
+## Execução
 
-Requer navegador moderno. No Windows, execute `INICIAR-TESTE-LOCAL.bat` e acesse o endereço local apresentado.
+No Windows, execute `INICIAR-TESTE-LOCAL.bat`. O servidor é limitado a `127.0.0.1`.
 
-## Dados, segurança e limitações
+## Dados e segurança
 
-Esta baseline utiliza `local-storage.js` como repositório local de validação. O acesso demonstrativo não representa autenticação ou autorização corporativa. Não utilize como serviço multiusuário ou fonte oficial de produção sem backend, autenticação/autorização no servidor, persistência compartilhada, auditoria e backup.
+O catálogo de unidades e responsáveis publicado neste repositório é sintético. Não inclua nomes de colaboradores, códigos internos, solicitações reais, ordens de produção ou dados corporativos. A autenticação demonstrativa no navegador não equivale a controle de acesso seguro e não deve ser utilizada como sistema oficial.
 
 ## Estrutura principal
 
 - `index.html`: interface e modais.
 - `script.js`: formulários, filtros, workflow e interações.
 - `local-storage.js`: persistência local.
-- `local-units.js`: catálogo local de unidades.
+- `local-units.js`: unidades fictícias para demonstração.
 - `world-geo.js`, `globe-local.js`, `globe-worker.js`: visualização geográfica.
 - `style.css`: identidade visual e responsividade.
 
-Consulte `PROJECT_CONTEXT.md` e `CHANGELOG.md`.
+Consulte `PROJECT_CONTEXT.md` e `CHANGELOG.md` para o histórico técnico.
