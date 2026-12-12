@@ -1,47 +1,39 @@
 # Gestão de Retrabalho
 
+**Classificação:** aplicação interna de apoio operacional · **Branch principal:** `main`
+
+## Visão geral
+
 Aplicação web para registrar, acompanhar e organizar solicitações de retrabalho, com fluxo de análise do PCP, implantação da Ordem de Retrabalho e retorno à produção.
 
 ## Funcionalidades
 
-- Registro de solicitações de retrabalho.
-- Consulta de solicitações com filtros por número, responsável, solicitante, data, setor, ordem e unidade.
-- Acompanhamento visual das etapas do fluxo: solicitação, análise do PCP, Ordem de Retrabalho e retorno à produção.
+- Registro e consulta de solicitações com filtros por número, responsável, solicitante, data, setor, ordem e unidade.
+- Acompanhamento das etapas: solicitação, análise do PCP, Ordem de Retrabalho e retorno à produção.
 - Registro da Ordem de Retrabalho e identificação do retorno à produção.
-- Implantação e atualização de informações operacionais.
-- Prévia das solicitações recentes em uma interface de pasta.
-- Assistente de voz para preenchimento de formulários e apoio à filtragem, conforme suporte do navegador.
-- Visualização geográfica decorativa e recursos locais de apoio.
-- Armazenamento local dos registros no navegador.
+- Prévia de solicitações recentes em interface de pasta.
+- Assistente de voz para preenchimento e filtragem, conforme suporte do navegador.
+- Recursos locais de visualização geográfica.
 
-## Tecnologias
+## Tecnologias e arquitetura
 
-- HTML5, CSS3 e JavaScript.
-- localStorage e sessionStorage.
-- Web Speech API para reconhecimento de voz, quando suportado.
-- Web Workers e recursos geográficos locais.
-- Ícones corporativos e recursos visuais locais.
+HTML5, CSS3 e JavaScript; localStorage/sessionStorage; Web Speech API; Web Workers e recursos geográficos locais. A persistência é local ao navegador e não sincroniza entre usuários ou dispositivos.
 
-## Executar no Windows
+## Requisitos e execução
 
-1. Extraia o repositório.
-2. Execute `INICIAR-TESTE-LOCAL.bat`.
-3. Acesse o endereço local apresentado pelo inicializador.
+Requer navegador moderno. No Windows, execute `INICIAR-TESTE-LOCAL.bat` e acesse o endereço local apresentado.
 
-## Persistência e limites importantes
+## Dados, segurança e limitações
 
-A baseline utiliza `local-storage.js` como repositório local de validação. Os registros ficam no armazenamento do navegador e **não são sincronizados entre navegadores, usuários ou dispositivos**. O acesso local demonstrativo não representa autenticação ou autorização corporativa real.
+Esta baseline utiliza `local-storage.js` como repositório local de validação. O acesso demonstrativo não representa autenticação ou autorização corporativa. Não utilize como serviço multiusuário ou fonte oficial de produção sem backend, autenticação/autorização no servidor, persistência compartilhada, auditoria e backup.
 
-Não utilize esta baseline como serviço multiusuário ou como fonte oficial de registros de produção sem implementar backend, autenticação, autorização no servidor, persistência compartilhada, auditoria e backup.
+## Estrutura principal
 
-## Estrutura
-
-- `index.html`: interface, modais e fluxos.
-- `script.js`: regras de negócio, formulários, filtros e workflow.
-- `local-storage.js`: persistência local e operações permitidas sobre solicitações.
-- `style.css`: identidade visual e responsividade.
-- `world-geo.js`, `globe-local.js`, `globe-worker.js`: recursos de visualização geográfica.
+- `index.html`: interface e modais.
+- `script.js`: formulários, filtros, workflow e interações.
+- `local-storage.js`: persistência local.
 - `local-units.js`: catálogo local de unidades.
-- `INICIAR-TESTE-LOCAL.bat`: inicialização de teste no Windows.
+- `world-geo.js`, `globe-local.js`, `globe-worker.js`: visualização geográfica.
+- `style.css`: identidade visual e responsividade.
 
-Consulte [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) e [CHANGELOG.md](CHANGELOG.md).
+Consulte `PROJECT_CONTEXT.md` e `CHANGELOG.md`.
