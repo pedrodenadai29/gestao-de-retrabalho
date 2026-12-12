@@ -1,6 +1,6 @@
 # Gestão de Retrabalho
 
-**Classificação:** aplicação interna de apoio operacional · **Branch principal:** `main`
+**Classificação:** aplicação interna de apoio operacional · **Visibilidade recomendada:** privada · **Branch principal:** `main`
 
 ## Visão geral
 
