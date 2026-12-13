@@ -2,7 +2,7 @@
 
 **Demonstração:** Aplicação web local com dados sintéticos.
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/gestao-de-retrabalho/actions)
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/rework-management/actions)
 
 ## Visão geral
 
