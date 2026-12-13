@@ -3,7 +3,7 @@
 ## Baseline
 
 - Fonte: pasta `facchini-gestao-de-retrabalho` do Google Drive.
-- Repositório: `pedrodenadai29/solicitacao-de-retrabalho`.
+- Repositório: `pedrodenadai29/gestao-de-retrabalho`.
 - Interface HTML/CSS/JS com persistência local.
 
 ## Finalidade
@@ -30,7 +30,7 @@ O estado do workflow é derivado da existência da Ordem de Retrabalho e do regi
 
 ## Persistência
 
-O repositório local utiliza localStorage com chave própria e validação de esquema. A sessão demonstrativa utiliza sessionStorage. Os dados são locais ao navegador e não são compartilhados entre usuários.
+O repositório local utiliza localStorage com chave própria e validação de esquema. A validação também confere unicidade de identificadores, números e consistência do contador antes de gravar; estados inválidos são rejeitados sem sobrescrita automática. A sessão demonstrativa utiliza sessionStorage. Os dados são locais ao navegador e não são compartilhados entre usuários.
 
 ## Limites e segurança
 
