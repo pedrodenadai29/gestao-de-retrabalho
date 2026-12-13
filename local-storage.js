@@ -15,6 +15,19 @@
        !Number.isSafeInteger(state.nextNumber) || state.nextNumber<1){
       throw new Error('Formato da base local incompatível. Nenhum registro foi alterado.');
     }
+    // A numeração e a identidade precisam continuar únicas mesmo após
+    // importação manual ou recuperação de um armazenamento local.
+    const ids = new Set(), numbers = new Set();
+    for (const row of state.solicitacoes) {
+      if (!row || typeof row.id !== 'string' || !row.id.trim() ||
+          !Number.isSafeInteger(row.numero_retrabalho) || row.numero_retrabalho < 1 ||
+          row.numero_retrabalho >= state.nextNumber ||
+          ids.has(row.id) || numbers.has(row.numero_retrabalho)) {
+        throw new Error('Base local inconsistente. Preserve uma cópia dos dados antes de continuar.');
+      }
+      ids.add(row.id);
+      numbers.add(row.numero_retrabalho);
+    }
     return state;
   };
   const putState = state => {
@@ -34,8 +47,16 @@
       return limit==null?result:result.slice(0,Math.max(0,Math.floor(limit)));
     },
     createRequest(data){
-      const state=getState();const number=state.nextNumber++;
-      const record={...clone(data),id:getId(),numero_retrabalho:number,
+      const state=getState();
+      if (state.nextNumber >= Number.MAX_SAFE_INTEGER) {
+        throw new Error('Limite de numeração local atingido. Nenhum registro foi alterado.');
+      }
+      const id = getId();
+      if (findIndex(state,id) >= 0) {
+        throw new Error('Não foi possível gerar um identificador único. Tente novamente.');
+      }
+      const number=state.nextNumber++;
+      const record={...clone(data),id,numero_retrabalho:number,
         ordemretrabalho:null,implantado_em:null,implantado_por:null,
         created_at:new Date().toISOString()};
       state.solicitacoes.push(record);putState(state);notify();
