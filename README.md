@@ -8,6 +8,12 @@
 
 Aplicação web de portfólio para registrar, acompanhar e organizar solicitações de retrabalho, com fluxo de análise, implantação da ordem e retorno à produção.
 
+## Demonstração visual
+
+![Prévia real da aplicação](docs/demo-preview.jpg)
+
+Tela inicial da demonstração local, sem registros operacionais.
+
 ## Funcionalidades
 
 - Registro, consulta, filtros e acompanhamento de solicitações.
