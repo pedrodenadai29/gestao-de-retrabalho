@@ -1,46 +1,38 @@
-# Gestão de Retrabalho
+# Rework Management
 
-**Demonstração:** Aplicação web local com dados sintéticos.
+[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/gestao-de-retrabalho/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/gestao-de-retrabalho/actions)
+## Overview
 
-## Visão geral
+Web portfolio application for registering, tracking and organizing industrial rework requests through analysis, order implementation and return to production.
 
-Aplicação web de portfólio para registrar, acompanhar e organizar solicitações de retrabalho, com fluxo de análise, implantação da ordem e retorno à produção.
+## Features
 
-## Demonstração visual
+- Request registration, lookup, filters and status tracking.
+- Workflow for analysis, order implementation and return to production.
+- Voice-assisted data entry and filtering where supported; geographic visualization of fictional units.
+- Individual local-browser persistence.
 
-![Prévia real da aplicação](docs/demo-preview.jpg)
+## Visual demonstration
 
-Tela inicial da demonstração local, sem registros operacionais.
+![Rework management — local navigation](docs/demo-preview.jpg)
 
-## Funcionalidades
+Reviewed initial navigation interface without operational records.
 
-- Registro, consulta, filtros e acompanhamento de solicitações.
-- Fluxo de análise, implantação da ordem e retorno à produção.
-- Assistente de voz para preenchimento e filtragem, conforme suporte do navegador.
-- Visualização geográfica e catálogo de unidades de demonstração.
-- Persistência local no navegador para avaliação individual.
+## Technology stack
 
-## Tecnologias e arquitetura
+HTML, CSS, JavaScript, localStorage/sessionStorage, Web Speech API, Web Workers and local geographic assets.
 
-HTML5, CSS3 e JavaScript; localStorage/sessionStorage; Web Speech API; Web Workers e recursos geográficos locais. Não há backend ou sincronização multiusuário nesta versão pública.
+## Installation and usage
 
-## Execução
+On Windows, run `INICIAR-TESTE-LOCAL.bat`. The local server binds to `127.0.0.1`.
 
-No Windows, execute `INICIAR-TESTE-LOCAL.bat`. O servidor é limitado a `127.0.0.1`.
+## Data, security and limitations
 
-## Dados e segurança
+The public unit and contact catalog is synthetic. There is no backend or multi-user synchronization in this version. Demo authentication in the browser is not secure server-side access control. Do not enter real employee, production-order or confidential operational data.
 
-O catálogo de unidades e responsáveis publicado neste repositório é sintético. Não inclua nomes de colaboradores, códigos internos, solicitações reais, ordens de produção ou dados corporativos. A autenticação demonstrativa no navegador não equivale a controle de acesso seguro e não deve ser utilizada como sistema oficial.
+## Project documentation
 
-## Estrutura principal
+[Project context](PROJECT_CONTEXT.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-- `index.html`: interface e modais.
-- `script.js`: formulários, filtros, workflow e interações.
-- `local-storage.js`: persistência local.
-- `local-units.js`: unidades fictícias para demonstração.
-- `world-geo.js`, `globe-local.js`, `globe-worker.js`: visualização geográfica.
-- `style.css`: identidade visual e responsividade.
-
-Consulte `PROJECT_CONTEXT.md` e `CHANGELOG.md` para o histórico técnico.
+The original Portuguese documentation is preserved in [README.pt-BR.md](README.pt-BR.md), including additional configuration details and limitations.
