@@ -1,6 +1,8 @@
 # Gestão de Retrabalho
 
-**Visibilidade:** pública · **Branch principal:** `main` · **Dados de demonstração:** sintéticos
+**Demonstração:** Aplicação web local com dados sintéticos.
+
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/gestao-de-retrabalho/actions)
 
 ## Visão geral
 
